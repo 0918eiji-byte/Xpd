@@ -27,6 +27,13 @@ const required = [
   "GOOGLE_SERVICE_ACCOUNT_JSON",
 ];
 
+// Emergency maintenance switch.  The safe default is disabled so a fresh
+// deployment cannot reconnect to Discord unexpectedly.  Set BOT_DISABLED=0
+// in Railway only when the bot should be restored.
+const botDisabled = !["0", "false", "no", "off"].includes(
+  String(process.env.BOT_DISABLED || "").trim().toLowerCase(),
+);
+
 const missing = required.filter((name) => !process.env[name]);
 if (missing.length) throw new Error(`Railway Variables が未設定です: ${missing.join(", ")}`);
 if (!process.env.ROSTER_ROLE_ID && !process.env.ROSTER_ROLE_IDS) {
@@ -4590,10 +4597,14 @@ client.on("guildMemberRemove", (member) => enqueueSheets("脱退", () => markRem
 const port = Number(process.env.PORT || 3000);
 http.createServer((_req, res) => {
   res.writeHead(200, { "content-type": "text/plain; charset=utf-8" });
-  res.end(client.isReady() ? "Discord Sheets Bot: OK" : "Discord Sheets Bot: starting");
+  res.end(botDisabled ? "Discord Sheets Bot: disabled" : (client.isReady() ? "Discord Sheets Bot: OK" : "Discord Sheets Bot: starting"));
 }).listen(port, () => console.log(`Health check: ${port}`));
 
 async function connectDiscord() {
+  if (botDisabled) {
+    console.warn("Discord Botは停止中です（BOT_DISABLED=0で復旧できます）");
+    return;
+  }
   try {
     await client.login(process.env.DISCORD_BOT_TOKEN);
   } catch (error) {
