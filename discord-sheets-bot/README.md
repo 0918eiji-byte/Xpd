@@ -16,7 +16,7 @@ Railwayで **New Project → Deploy from GitHub repo** を選び、このリポ�
 DISCORD_BOT_TOKEN          Discord Botのトークン
 DISCORD_GUILD_ID           DiscordサーバーID
 ROSTER_ROLE_ID             名簿に表示する人が持つロールID
-GOOGLE_SPREADSHEET_ID      1YjZJaEqN5dyqnRZUJ2PNrdkSulE7vOrARVZ_R6iCNcA
+GOOGLE_SPREADSHEET_ID      YOUR_GOOGLE_SPREADSHEET_ID
 GOOGLE_SERVICE_ACCOUNT_JSON  Googleから取得したJSONファイルの中身全部
 ```
 
